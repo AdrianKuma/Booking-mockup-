@@ -1,0 +1,245 @@
+:root {
+  --white: #fff;
+  --black: #000;
+  --font-mono: "Dm Mono", monospace;
+  --font-Sans: "Dm Sans", monospace;
+  --font-fraunces: "Fraunces", monospace;
+  /*Neutral*/
+  --Neutral900: hsl(33, 15%, 15%);
+  --Neutral800: hsl(33, 22%, 20%);
+  --Neutral700: hsl(32, 20%, 29%);
+  --Neutral600: hsl(33, 17%, 41%);
+  --Neutral400: hsl(36, 22%, 86%);
+  --Neutral200: hsl(30, 24%, 93%);
+  --Neutral100: hsl(35, 60%, 96%);
+  --Neutral50: hsl(40, 60%, 98%);
+  --Neutral0: hsl(0, 0%, 100%);
+
+  /*Sun*/
+  --Sun500: hsl(42, 83%, 58%);
+  --Sun300: hsl(44, 84%, 75%);
+  --Sun200: hsl(45, 100%, 74%);
+  --Sun50: hsl(41, 100%, 93%);
+  /*Terracotta*/
+  --Terracotta700: hsl(15, 69%, 37%);
+  --Terracotta600: hsl(15, 74%, 41%);
+  --Terracotta500: hsl(18, 62%, 47%);
+  --Terracotta400: hsl(22, 72%, 56%);
+
+  /*Blue*/
+
+  --Blue500: hsl(230, 49%, 56%);
+
+  /*Rose*/
+  --Rose500: hsl(340, 48%, 52%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Dm Mono";
+  src: url("../assets/fonts/dm-mono/DMMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Dm Mono";
+  src: url("../assets/fonts/dm-mono/DMMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Dm Sans";
+  src: url("../assets/fonts/dm-sans/DMSans-VariableFont_opsz\,wght.ttf")
+    format("truetype-varations");
+  font-weight: 100 900;
+  font-optical-sizing: auto;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces/Fraunces-Italic-VariableFont_SOFT\,WONK\,opsz\,wght.ttf")
+    format("truetype-varations");
+  font-weight: 100 900;
+
+  font-optical-sizing: auto;
+}
+
+body {
+  background-color: var(--Neutral200);
+  font-family: var(--font-Sans);
+}
+p {
+  font-size: 14px;
+}
+
+/*Handles the overall website layout*/
+.layout {
+  display: grid;
+  grid-template-columns: clamp(150px, 20vw, 250px) 1fr;
+  height: 100vh;
+}
+
+.layout-division {
+  width: 90%;
+  border: #aaa4a4 1px solid;
+  margin: 0 auto;
+}
+
+/*Sidebar navigation*/
+.sidebar {
+  height: 100vh;
+  border-right: #000 1px solid;
+}
+
+.sidebar-logo {
+  padding: 8px 12px;
+}
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar-nav a {
+  width: 80%;
+  margin: 8px 0;
+  padding: 5px 8px;
+  text-decoration: none;
+  color: var(--black);
+  display: flex;
+  gap: 10px;
+  font-size: 16px;
+  border: #000 1px solid;
+  border-radius: 5px;
+}
+
+.sidebar-nav a:hover {
+  background-color: var(--white);
+  transition: 0.2s;
+}
+
+header {
+  padding: 20px 30px;
+}
+.header-info p {
+  font-family: var(--font-fraunces);
+  font-size: clamp(1.75rem, 1.6vw + 20px, 3rem);
+}
+header p span {
+  font-style: italic;
+  color: var(--Terracotta500);
+}
+
+.header-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-info button {
+  border-radius: 25px;
+  padding: 4px 8px;
+  cursor: pointer;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: "Dm Mono";
+  background-color: none;
+}
+.header-info-nrm {
+  background-color: inherit;
+}
+.header-info-blk {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.card-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+/*Main information of client*/
+.card-payment {
+  background-color: var(--white);
+  width: 350px;
+  height: 380px;
+  padding: 15px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-receipt {
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-your-stay {
+  font-family: "";
+  font-size: 1.1rem;
+}
+
+.card-receipt-small {
+  font-size: 0.7rem;
+  color: var(--Neutral600);
+}
+
+/*card-dates*/
+.card-dates {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.card-dates div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-dates-check {
+  font-size: 0.7rem;
+  color: var(--Neutral600);
+}
+
+.card-dates-day {
+  font-family: "";
+  font-size: 2.4rem;
+}
+
+.card-dates-hour {
+  font-size: 0.7rem;
+  margin-top: 5px;
+}
+
+.card-items div {
+  display: flex;
+  justify-content: space-between;
+}
+.card-items div p {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin: 4px 0;
+}
+
+.card-items-tax {
+  color: var(--Neutral600);
+}
+
+.card-note {
+  background-color: var(--Terracotta400);
+  width: 350px;
+  height: 380px;
+  padding: 15px;
+  border-radius: 5px;
+}
