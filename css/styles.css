@@ -180,6 +180,10 @@ header p span {
   justify-content: space-between;
 }
 
+.card-payment hr {
+  margin-top: 12px;
+}
+
 .card-receipt {
   display: flex;
   justify-content: space-between;
@@ -236,10 +240,36 @@ header p span {
   color: var(--Neutral600);
 }
 
+.card-total div {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px;
+}
+
+.card-total p {
+  font-size: 0.8rem;
+  color: var(--Neutral600);
+}
+
+.card-total div .card-total-payment {
+  font-size: 1.3rem;
+  color: #000;
+}
+
+/*SECOND CARD*/
 .card-note {
-  background-color: var(--Terracotta400);
+  background-color: var(--Terracotta500);
   width: 350px;
   height: 380px;
   padding: 15px;
   border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+}
+
+.card-note hr {
+  border: #eee 1px;
+  border-style: dashed;
 }
