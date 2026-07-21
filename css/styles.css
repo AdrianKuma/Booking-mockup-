@@ -2,36 +2,37 @@
   --white: #fff;
   --black: #000;
   --font-mono: "Dm Mono", monospace;
-  --font-Sans: "Dm Sans", monospace;
-  --font-fraunces: "Fraunces", monospace;
-  /*Neutral*/
-  --Neutral900: hsl(33, 15%, 15%);
-  --Neutral800: hsl(33, 22%, 20%);
-  --Neutral700: hsl(32, 20%, 29%);
-  --Neutral600: hsl(33, 17%, 41%);
-  --Neutral400: hsl(36, 22%, 86%);
-  --Neutral200: hsl(30, 24%, 93%);
-  --Neutral100: hsl(35, 60%, 96%);
-  --Neutral50: hsl(40, 60%, 98%);
-  --Neutral0: hsl(0, 0%, 100%);
+  --font-sans: "Dm Sans", sans-serif;
+  --font-fraunces: "Fraunces", serif;
 
-  /*Sun*/
-  --Sun500: hsl(42, 83%, 58%);
-  --Sun300: hsl(44, 84%, 75%);
-  --Sun200: hsl(45, 100%, 74%);
-  --Sun50: hsl(41, 100%, 93%);
-  /*Terracotta*/
-  --Terracotta700: hsl(15, 69%, 37%);
-  --Terracotta600: hsl(15, 74%, 41%);
-  --Terracotta500: hsl(18, 62%, 47%);
-  --Terracotta400: hsl(22, 72%, 56%);
+  /* Neutral */
+  --neutral-900: hsl(33, 15%, 15%);
+  --neutral-800: hsl(33, 22%, 20%);
+  --neutral-700: hsl(32, 20%, 29%);
+  --neutral-600: hsl(33, 17%, 41%);
+  --neutral-400: hsl(36, 22%, 86%);
+  --neutral-200: hsl(30, 24%, 93%);
+  --neutral-100: hsl(35, 60%, 96%);
+  --neutral-50: hsl(40, 60%, 98%);
+  --neutral-0: hsl(0, 0%, 100%);
 
-  /*Blue*/
+  /* Sun */
+  --sun-500: hsl(42, 83%, 58%);
+  --sun-300: hsl(44, 84%, 75%);
+  --sun-200: hsl(45, 100%, 74%);
+  --sun-50: hsl(41, 100%, 93%);
 
-  --Blue500: hsl(230, 49%, 56%);
+  /* Terracotta */
+  --terracotta-700: hsl(15, 69%, 37%);
+  --terracotta-600: hsl(15, 74%, 41%);
+  --terracotta-500: hsl(18, 62%, 47%);
+  --terracotta-400: hsl(22, 72%, 56%);
 
-  /*Rose*/
-  --Rose500: hsl(340, 48%, 52%);
+  /* Blue */
+  --blue-500: hsl(230, 49%, 56%);
+
+  /* Rose */
+  --rose-500: hsl(340, 48%, 52%);
 }
 
 * {
@@ -57,7 +58,7 @@
 @font-face {
   font-family: "Dm Sans";
   src: url("../assets/fonts/dm-sans/DMSans-VariableFont_opsz\,wght.ttf")
-    format("truetype-varations");
+    format("truetype-variations");
   font-weight: 100 900;
   font-optical-sizing: auto;
 }
@@ -65,49 +66,49 @@
 @font-face {
   font-family: "Fraunces";
   src: url("../assets/fonts/fraunces/Fraunces-Italic-VariableFont_SOFT\,WONK\,opsz\,wght.ttf")
-    format("truetype-varations");
+    format("truetype-variations");
   font-weight: 100 900;
-
   font-optical-sizing: auto;
 }
 
 body {
-  background-color: var(--Neutral200);
-  font-family: var(--font-Sans);
+  background-color: var(--neutral-200);
+  font-family: var(--font-sans);
 }
+
 p {
   font-size: 14px;
 }
 
-/*Handles the overall website layout*/
+/* Layout */
 .layout {
   display: grid;
   grid-template-columns: clamp(150px, 20vw, 250px) 1fr;
   height: 100vh;
 }
 
-.layout-division {
+.layout__divider {
   width: 90%;
   border: #aaa4a4 1px solid;
   margin: 0 auto;
 }
 
-/*Sidebar navigation*/
+/* Sidebar*/
 .sidebar {
-  height: 100vh;
-  border-right: #000 1px solid;
+  border-right: var(--black) 1px solid;
 }
 
-.sidebar-logo {
+.sidebar__logo {
   padding: 8px 12px;
 }
-.sidebar-nav {
+
+.sidebar__nav {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.sidebar-nav a {
+.sidebar__link {
   width: 80%;
   margin: 8px 0;
   padding: 5px 8px;
@@ -116,34 +117,42 @@ p {
   display: flex;
   gap: 10px;
   font-size: 16px;
-  border: #000 1px solid;
+  border: var(--black) 1px solid;
   border-radius: 5px;
+  transition: background-color 0.2s ease;
 }
 
-.sidebar-nav a:hover {
+.sidebar__link:hover {
   background-color: var(--white);
-  transition: 0.2s;
 }
 
+/* Header */
 header {
   padding: 20px 30px;
 }
-.header-info p {
-  font-family: var(--font-fraunces);
-  font-size: clamp(1.75rem, 1.6vw + 20px, 3rem);
-}
-header p span {
-  font-style: italic;
-  color: var(--Terracotta500);
+
+.header__status {
+  font-size: 14px;
 }
 
-.header-info {
+.header__info {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.header-info button {
+.header__greeting {
+  font-family: var(--font-fraunces);
+  font-size: clamp(1.75rem, 1.6vw + 20px, 3rem);
+}
+
+.header__name {
+  font-style: italic;
+  color: var(--terracotta-500);
+}
+
+/*Button*/
+.header__button {
   border-radius: 25px;
   padding: 4px 8px;
   cursor: pointer;
@@ -151,25 +160,40 @@ header p span {
   font: inherit;
   font-size: 12px;
   font-weight: 500;
-  font-family: "Dm Mono";
-  background-color: none;
+  font-family: var(--font-mono);
+  border: none;
+  transition: background-color 0.2s ease;
 }
-.header-info-nrm {
-  background-color: inherit;
+
+.button--outlined {
+  background-color: transparent;
+  color: var(--black);
+  border: 1px solid var(--black);
 }
-.header-info-blk {
+
+.button--outlined:hover {
+  background-color: var(--neutral-50);
+}
+
+.button--solid {
   background-color: var(--black);
   color: var(--white);
 }
 
+.button--solid:hover {
+  background-color: var(--neutral-900);
+}
+
+/* Card Container */
 .card-container {
   display: flex;
   gap: 20px;
   justify-content: center;
+  padding: 20px;
 }
 
-/*Main information of client*/
-.card-payment {
+/* Card (payment) */
+.card {
   background-color: var(--white);
   width: 350px;
   height: 380px;
@@ -180,85 +204,130 @@ header p span {
   justify-content: space-between;
 }
 
-.card-payment hr {
+.card__divider {
   margin-top: 12px;
+  border: none;
+  border-top: 1px solid var(--neutral-200);
 }
 
-.card-receipt {
+/* Card Receipt */
+.card__receipt {
   display: flex;
   justify-content: space-between;
 }
 
-.card-your-stay {
-  font-family: "";
-  font-size: 1.1rem;
-}
-
-.card-receipt-small {
+.card__label {
   font-size: 0.7rem;
-  color: var(--Neutral600);
+  color: var(--neutral-600);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-/*card-dates*/
-.card-dates {
+.card__title {
+  font-family: var(--font-fraunces);
+  font-size: 1.1rem;
+  color: var(--black);
+}
+
+.card__number {
+  font-size: 0.7rem;
+  color: var(--neutral-600);
+  line-height: 1.5;
+}
+
+/* Card Dates */
+.card__dates {
   display: flex;
   justify-content: space-evenly;
 }
 
-.card-dates div {
+.card__date-group {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.card-dates-check {
+.card__date-label {
   font-size: 0.7rem;
-  color: var(--Neutral600);
+  color: var(--neutral-600);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.card-dates-day {
-  font-family: "";
+.card__date-day {
+  font-family: var(--font-fraunces);
   font-size: 2.4rem;
+  color: var(--black);
+  line-height: 1;
 }
 
-.card-dates-hour {
+.card__date-time {
   font-size: 0.7rem;
+  color: var(--neutral-600);
   margin-top: 5px;
 }
 
-.card-items div {
+/* Card Items */
+.card__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card__item {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
-.card-items div p {
+
+.card__item p {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  margin: 4px 0;
+  color: var(--black);
 }
 
-.card-items-tax {
-  color: var(--Neutral600);
+.card__item--tax {
+  color: var(--neutral-600);
 }
 
-.card-total div {
+.card__item--tax p {
+  color: var(--neutral-600);
+}
+
+/* Card Total */
+.card__total {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card__total > div {
   display: flex;
   justify-content: space-between;
-  margin: 6px;
+  align-items: center;
 }
 
-.card-total p {
+.card__total-label {
   font-size: 0.8rem;
-  color: var(--Neutral600);
+  color: var(--neutral-600);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.card-total div .card-total-payment {
+.card__total-amount {
   font-size: 1.3rem;
-  color: #000;
+  color: var(--black);
+  font-weight: 600;
 }
 
-/*SECOND CARD*/
-.card-note {
-  background-color: var(--Terracotta500);
+.card__payment-method {
+  font-size: 0.8rem;
+  color: var(--neutral-600);
+}
+
+/* Welcome Card */
+.welcome-card {
+  background-color: var(--terracotta-500);
   width: 350px;
   height: 380px;
   padding: 15px;
@@ -269,7 +338,234 @@ header p span {
   color: var(--white);
 }
 
-.card-note hr {
-  border: #eee 1px;
-  border-style: dashed;
+.welcome-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.welcome-card__divider {
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+}
+
+.welcome-card__title {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.welcome-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.welcome-card__label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.welcome-card__author {
+  font-family: var(--font-fraunces);
+  font-size: 1.2rem;
+}
+
+.welcome-card__message {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.welcome-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.welcome-card__room {
+  font-family: var(--font-fraunces);
+  font-size: 1rem;
+}
+
+/* Info*/
+.info {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.info-card {
+  background-color: var(--white);
+  padding: 20px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 350px;
+}
+
+.info-card__icon-group {
+  display: flex;
+  justify-content: space-between;
+}
+.info-card__icon-group-flex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-card__icon {
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.info-card__icon--pink {
+  background-color: var(--rose-500);
+}
+
+.info-card__icon--orange {
+  background-color: var(--terracotta-500);
+}
+.info-card__icon--blue {
+  background-color: var(--blue-500);
+}
+
+.info-card__number {
+  font-family: var(--font-fraunces);
+  font-size: 2rem;
+}
+
+.info-card__label {
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+
+  letter-spacing: 3px;
+}
+
+.info-card__title {
+  font-family: var(--font-fraunces);
+  font-size: 1.1rem;
+  color: var(--black);
+}
+
+.info-card__date {
+  font-size: 0.9rem;
+  color: var(--neutral-600);
+}
+
+.info-card--blue {
+  color: var(--blue-500);
+}
+.info-card--orange {
+  color: var(--terracotta-500);
+}
+
+.info-card--pink {
+  color: var(--rose-500);
+}
+
+.info-card__description {
+  font-size: 0.85rem;
+  color: var(--neutral-700);
+  line-height: 1.6;
+}
+
+.info-card__password-container {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--neutral-200);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.info-card__button {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-bottom: var(--black) 1px solid;
+    border-right: none;
+    height: auto;
+  }
+
+  .sidebar__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .sidebar__link {
+    width: auto;
+    padding: 8px 12px;
+  }
+
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card,
+  .welcome-card {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 15px;
+  }
+
+  .header__info {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .header__greeting {
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+  }
+
+  .card__dates {
+    gap: 20px;
+  }
+
+  .card__date-day {
+    font-size: 1.8rem;
+  }
+
+  .sidebar__link {
+    font-size: 14px;
+    width: 100%;
+    margin: 4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.sidebar__link:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
 }

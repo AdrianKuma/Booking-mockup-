@@ -3,8 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
-
     <link
       rel="icon"
       type="image/png"
@@ -18,140 +16,212 @@
   <body>
     <div class="layout">
       <nav class="sidebar">
-        <div class="sidebar-logo">
-          <img src="./assets/images/logo.svg" alt="" />
+        <div class="sidebar__logo">
+          <img src="./assets/images/logo.svg" alt="Hotel logo" />
         </div>
 
-        <hr class="layout-division" />
-        <div class="sidebar-nav">
-          <a href="">
-            <img src="./assets/images/icon-bed.svg" alt="" /> Your Stay</a
-          >
-          <a href="">
-            <img src="./assets/images/icon-house.svg" alt="" /> The House</a
-          >
-          <a href="">
-            <img src="./assets/images/icon-pin.svg" alt="" /> Around Town</a
-          >
-          <a href="">
-            <img
-              src="./assets/images/icon-breakfast-outline.svg"
-              alt=""
-            />Breakfast</a
-          >
-          <a href=""
-            ><img src="./assets/images/icon-mail.svg" alt="" /> Messages</a
-          >
+        <hr class="layout__divider" />
+
+        <div class="sidebar__nav">
+          <a href="" class="sidebar__link">
+            <img src="./assets/images/icon-bed.svg" alt="" />
+            Your Stay
+          </a>
+          <a href="" class="sidebar__link">
+            <img src="./assets/images/icon-house.svg" alt="" />
+            The House
+          </a>
+          <a href="" class="sidebar__link">
+            <img src="./assets/images/icon-pin.svg" alt="" />
+            Around Town
+          </a>
+          <a href="" class="sidebar__link">
+            <img src="./assets/images/icon-breakfast-outline.svg" alt="" />
+            Breakfast
+          </a>
+          <a href="" class="sidebar__link">
+            <img src="./assets/images/icon-mail.svg" alt="" />
+            Messages
+          </a>
         </div>
       </nav>
 
       <main>
         <header>
-          <p>BOOKING - CONFIRMED</p>
-          <div class="header-info">
-            <p>Bienvenue,<span>Lucia</span></p>
+          <p class="header__status">BOOKING - CONFIRMED</p>
+          <div class="header__info">
+            <p class="header__greeting">
+              Bienvenue,<span class="header__name">Lucia</span>
+            </p>
             <div>
-              <button class="header-info-nrm">Print reciept</button>
-              <button class="header-info-blk">Add to calendar</button>
+              <button class="header__button button--outlined">
+                Print receipt
+              </button>
+              <button class="header__button button--solid">
+                Add to calendar
+              </button>
             </div>
           </div>
         </header>
+
         <section class="card-container">
-          <div class="card-payment">
+          <div class="card">
             <div>
-              <div class="card-receipt">
+              <div class="card__receipt">
                 <div>
-                  <span class="card-receipt-small">RECIEPT</span>
-                  <p class="card-your-stay">Your Stay</p>
+                  <span class="card__label">RECEIPT</span>
+                  <p class="card__title">Your Stay</p>
                 </div>
                 <div>
-                  <p class="card-receipt-small">
+                  <p class="card__number">
                     No. MS-2026 <br />
                     0421-AH
                   </p>
                 </div>
               </div>
-              <hr />
+              <hr class="card__divider" />
             </div>
-
             <div>
-              <div class="card-dates">
-                <div>
-                  <p class="card-dates-check">CHECK IN</p>
-                  <p class="card-dates-day">25 Apr</p>
-                  <p class="card-dates-hour">Saturday - 15:00</p>
+              <div class="card__dates">
+                <div class="card__date-group">
+                  <p class="card__date-label">CHECK IN</p>
+                  <p class="card__date-day">25 Apr</p>
+                  <p class="card__date-time">Saturday - 15:00</p>
                 </div>
-                <div>
-                  <p class="card-dates-check">CHECK OUT</p>
-                  <p class="card-dates-day">29 Apr</p>
-                  <p class="card-dates-hour">Wednesday - 11:00</p>
+                <div class="card__date-group">
+                  <p class="card__date-label">CHECK OUT</p>
+                  <p class="card__date-day">29 Apr</p>
+                  <p class="card__date-time">Wednesday - 11:00</p>
                 </div>
               </div>
-
-              <hr />
+              <hr class="card__divider" />
             </div>
-
             <div>
-              <div class="card-items">
-                <div>
+              <div class="card__items">
+                <div class="card__item">
                   <p>Room - La Garrigue x4 nights</p>
                   <p>£ 620.00</p>
                 </div>
-                <div>
+                <div class="card__item">
                   <p>Breakfast x 2 guests</p>
                   <p>£ 96.00</p>
                 </div>
-                <div class="card-items-tax">
+                <div class="card__item card__item--tax">
                   <p>Tourist tax</p>
                   <p>£ 14.40</p>
                 </div>
               </div>
-              <hr />
+              <hr class="card__divider" />
             </div>
-
-            <div class="card-total">
+            <div class="card__total">
               <div>
-                <p>TOTAL PAID</p>
-                <p class="card-total-payment">£ 730.40</p>
+                <p class="card__total-label">TOTAL PAID</p>
+                <p class="card__total-amount">£ 730.40</p>
               </div>
               <div>
-                <p>PAID - WISE - GBP</p>
-                <img src="./assets/images/icon-barcode.svg" alt="" />
+                <p class="card__payment-method">PAID - WISE - GBP</p>
+                <img
+                  src="./assets/images/icon-barcode.svg"
+                  alt="Payment barcode"
+                />
               </div>
             </div>
           </div>
-          <div class="card-note">
-            <div>
-              <hr />
-              <p>WELCOME CARD</p>
+          <div class="welcome-card">
+            <div class="welcome-card__header">
+              <hr class="welcome-card__divider" />
+              <p class="welcome-card__title">WELCOME CARD</p>
             </div>
-            <div>
-              <p>A note from your host</p>
-              <p>Maragaux.</p>
-              <p>
-                We're so glad you're coming, The shutters will be open, the
-                lemonade cold, and the cat - Poivre - prentending not to notice
-                you.
+
+            <div class="welcome-card__content">
+              <p class="welcome-card__label">A note from your host</p>
+              <p class="welcome-card__author">Margaux.</p>
+              <p class="welcome-card__message">
+                We're so glad you're coming. The shutters will be open, the
+                lemonade cold, and the cat—Poivre—pretending not to notice you.
               </p>
             </div>
-            <div>
-              <p>ROOM</p>
-              <p>La Garrigue</p>
+
+            <div class="welcome-card__footer">
+              <p class="welcome-card__label">ROOM</p>
+              <p class="welcome-card__room">La Garrigue</p>
             </div>
           </div>
         </section>
-        <section class="card-container-info">
-          <div></div>
-          <div></div>
-          <div></div>
+
+        <section class="info">
+          <div class="info-card">
+            <div class="info-card__icon-group info-card--orange">
+              <div class="info-card__icon-group-flex">
+                <img
+                  class="info-card__icon info-card__icon--orange"
+                  src="./assets/images/icon-key.svg"
+                  alt="Key Icon"
+                />
+                <p class="info-card__label">ARRIVAL</p>
+              </div>
+
+              <p class="info-card__number">01</p>
+            </div>
+            <h4 class="info-card__title">Check-in from 15:00</h4>
+            <p class="info-card__date">Sat. 25 April</p>
+            <p class="info-card__description">
+              Ring the brass bell by the blue door. If we're at the market, the
+              key is in the terracotta pot by the olive tree.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card__icon-group info-card--blue">
+              <div class="info-card__icon-group-flex">
+                <img
+                  class="info-card__icon info-card__icon--blue"
+                  src="./assets/images/icon-wifi.svg"
+                  alt=""
+                />
+                <p class="info-card__label">WIFI</p>
+              </div>
+              <p class="info-card__number">02</p>
+            </div>
+            <h4 class="info-card__title">Le Soleil • Guest</h4>
+            <p ">Password Below</p>
+            <div class="info-card__password-container">
+              <p>NETWORK</p>
+              <p>Le Soilel-Guest</p>
+            </div>
+            <div class="info-card__password-container">
+              <p>PASSWORD</p>
+              <div class="info-card__button">
+                <p>soleil-2026</p>
+                <button>COPY</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card__icon-group info-card--pink">
+              <div class="info-card__icon-group-flex">
+                <img
+                  class="info-card__icon info-card__icon--pink"
+                  src="./assets/images/icon-breakfast.svg"
+                  alt=""
+                />
+                <p class="info-card__label">BREAKFAST</p>
+              </div>
+              <p class="info-card__number">03</p>
+            </div>
+
+            <h4 class="info-card__title">Served 8:00 - 10:30</h4>
+            <p class="info-card__date">On the terrace</p>
+            <p class="info-card__description">
+              Fresh figs, Marseille honey pain au levain, and espresso.
+              Gluten-free option? Leave a note the night before.
+            </p>
+          </div>
         </section>
       </main>
     </div>
 
-    <footer class="attribution">
-      Challenge by
-      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
-      Coded by <a href="#">Your Name Here</a>.
-    </footer>
+    <footer class="attribution"></footer>
   </body>
 </html>
